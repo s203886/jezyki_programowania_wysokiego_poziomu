@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:Pilot"
         mc:Ignorable="d"
         Title="Pilot" Height="450" Width="800" KeyDown="Window_KeyDown" KeyUp="Main_window_KeyUp">
-    <Canvas x:Name="Main_canva" HorizontalAlignment="Left" Height="197" Margin="246,66,0,0" VerticalAlignment="Top" Width="260">
-        <Label x:Name="TEST" Content="Label"/>
+    <Canvas x:Name="game_canva">
+        <Label x:Name="TEST"/>
+        <Image x:Name="Player" Source="/ship.png"  Width="64" Height="64" Canvas.Left="224" Canvas.Top="153" />
     </Canvas>
 </Window>

@@ -2,12 +2,21 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace Pilot
 {
     class engine
     {
         private float gravity;
+        private const uint engine_frequency = 60;
+
+        public uint get_engine_frequency()
+        {
+            return engine_frequency;
+        }
         public void relocate_ship(ref Lander lander)
         {
             float[] temp_place = lander.get_place();

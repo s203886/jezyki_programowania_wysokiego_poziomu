@@ -1,4 +1,5 @@
 ﻿using System.Drawing;
+using System.Security.Policy;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace Pilot
 {
@@ -16,10 +18,27 @@ namespace Pilot
     {
         Lander player_ship = new Lander();
         engine main_engine = new engine();
+        RotateTransform rotate = new RotateTransform();
+        void Check_key(object sender, EventArgs e)
+        {
+            main_engine.set_lander_speed(player_ship);
+
+            TEST.Content = player_ship.get_angle().ToString() + ":" + player_ship.get_rocket_power() + ":" + player_ship.get_speed()[0] + ":" + player_ship.get_speed()[1] + ":" + player_ship.get_fuel()
+                + player_ship.get_place()[0] + ":" + player_ship.get_place()[1];
+            rotate.Angle = rotate.Angle + 2;
+            //double x = Canvas.GetLeft(Player) - 2;
+            //Canvas.SetLeft(Player, x);
+        }
+        DispatcherTimer timer = new DispatcherTimer();
+
         public MainWindow()
         {
             InitializeComponent();
-
+            timer.Interval = TimeSpan.FromSeconds(1 / main_engine.get_engine_frequency());
+            timer.Tick += new EventHandler(Check_key);
+            Player.RenderTransform = rotate;
+            Player.RenderTransformOrigin = new System.Windows.Point(0.5,0.5);
+            timer.Start();
         }
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
