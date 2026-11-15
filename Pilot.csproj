@@ -9,10 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="map.png" />
     <None Remove="ship.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="map.png" />
     <Resource Include="ship.png" />
   </ItemGroup>
 

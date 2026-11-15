@@ -5,9 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Pilot"
         mc:Ignorable="d"
-        Title="Pilot" Height="450" Width="800" KeyDown="Window_KeyDown" KeyUp="Main_window_KeyUp">
-    <Canvas x:Name="game_canva">
+        Title="Pilot" Height="600" Width="800" KeyDown="Window_KeyDown" KeyUp="Main_window_KeyUp" ResizeMode="CanMinimize">
+    <Canvas x:Name="game_canva" Margin="0,0,0,0">
+        <Image x:Name="Map" Source="map.png" Height="600" Width="800" HorizontalAlignment="Left"  VerticalAlignment="Center" />
         <Label x:Name="TEST"/>
         <Image x:Name="Player" Source="/ship.png"  Width="64" Height="64" Canvas.Left="224" Canvas.Top="153" />
+        
     </Canvas>
 </Window>

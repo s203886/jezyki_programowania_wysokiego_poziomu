@@ -11,9 +11,9 @@ namespace Pilot
     class engine
     {
         private float gravity;
-        private const uint engine_frequency = 60;
+        private const float engine_frequency = 1f;
 
-        public uint get_engine_frequency()
+        public float get_engine_frequency()
         {
             return engine_frequency;
         }
@@ -23,13 +23,14 @@ namespace Pilot
             float[] tmep_speed = lander.get_speed();
             temp_place[(int)Coords.x] += lander.get_speed()[(int)Coords.x];
             temp_place[(int)Coords.y] += lander.get_speed()[(int)Coords.y];
+            lander.set_place(temp_place);
         }
         public void set_lander_speed(Lander lander)
         {
             if(lander.get_rocket_power() > 0 && lander.decrease_fuel() == true) {
                 float[] temp_speed = new float[2];
-                temp_speed[0]= (float)(lander.get_rocket_power() * Math.Cos(Math.Abs(lander.get_angle())));
-                temp_speed[1] = (float)(lander.get_rocket_power() * Math.Sin(Math.Abs(lander.get_angle())));
+                temp_speed[0]= (float)(lander.get_rocket_power()/10.0f * Math.Cos(Math.Abs(lander.get_angle())));
+                temp_speed[1] = (float)(lander.get_rocket_power()/10.0f * Math.Sin(Math.Abs(lander.get_angle())));
                 if (temp_speed[0]!= 0 || temp_speed[1] != 0)
                 {
                     if (lander.get_angle() < 0)
@@ -51,7 +52,7 @@ namespace Pilot
                 lander.set_angle(lander.get_angle() - 2);
             }
             if (wej == Key_codes.Up) lander.increment_rocket_power();
-            set_lander_speed(lander);
+           // set_lander_speed(lander);
         }
 
     }
