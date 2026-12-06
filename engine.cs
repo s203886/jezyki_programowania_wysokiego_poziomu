@@ -11,7 +11,7 @@ namespace Pilot
     class engine
     {
         private float gravity;
-        private const float engine_frequency = 1f;
+        private const float engine_frequency = 60f;
 
         public float get_engine_frequency()
         {
@@ -27,32 +27,27 @@ namespace Pilot
         }
         public void set_lander_speed(Lander lander)
         {
-            if(lander.get_rocket_power() > 0 && lander.decrease_fuel() == true) {
-                float[] temp_speed = new float[2];
-                temp_speed[0]= (float)(lander.get_rocket_power()/10.0f * Math.Cos(Math.Abs(lander.get_angle())));
-                temp_speed[1] = (float)(lander.get_rocket_power()/10.0f * Math.Sin(Math.Abs(lander.get_angle())));
-                if (temp_speed[0]!= 0 || temp_speed[1] != 0)
-                {
-                    if (lander.get_angle() < 0)
-                        temp_speed[0] = -temp_speed[0];
-                    temp_speed[0] += lander.get_speed()[0];
-                    temp_speed[1] += lander.get_speed()[1];
-                    lander.set_speed(temp_speed);
-                }
+            float[] temp_speed = new float[2];
+            temp_speed[0] = lander.get_speed()[0];
+            temp_speed[1] = lander.get_speed()[1]  + 0.001f;
+            if (lander.get_rocket_power() > 0 && lander.decrease_fuel() == true)
+            {
+                temp_speed[0] += 0.005f * (float)Math.Cos((double)(Math.PI*(90-lander.get_angle())/180.0f));
+                temp_speed[1] -= 0.005f * (float)Math.Sin((double)(Math.PI*(90-lander.get_angle())/180.0f));
             }
+            lander.set_speed(temp_speed);
         }
         public void set_lander_controls(Key_codes wej, Lander lander)
         {
             if (lander.get_angle() < 90 && wej == Key_codes.Right)
             {
-                lander.set_angle(lander.get_angle() + 2);
+                lander.set_angle(lander.get_angle() + 5);
             }
             else if (lander.get_angle() > -90 && wej == Key_codes.Left)
             {
-                lander.set_angle(lander.get_angle() - 2);
+                lander.set_angle(lander.get_angle() - 5);
             }
             if (wej == Key_codes.Up) lander.increment_rocket_power();
-           // set_lander_speed(lander);
         }
 
     }

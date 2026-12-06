@@ -9,7 +9,7 @@ namespace Pilot
     internal class Lander
     {
         private string sprite_url = "";
-        private uint fuel = 200000;
+        private uint fuel = 200;
         private float angle = 0;
         private uint rocket_power = 0;
         private float[] speed = { 0, 0 };

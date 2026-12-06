@@ -29,10 +29,9 @@ namespace Pilot
             main_engine.relocate_ship(ref player_ship);
             TEST.Content = "angle.:" +player_ship.get_angle().ToString() + " power: " + player_ship.get_rocket_power() + " speed_x: " + player_ship.get_speed()[0] + " speed_y: " + player_ship.get_speed()[1] + " fuel: " + player_ship.get_fuel()
                 +" x: "+ player_ship.get_place()[0] + " y: " + player_ship.get_place()[1];
-            //Canvas.SetLeft(Player, player_ship.get_place()[0]);
+            Canvas.SetLeft(Player, player_ship.get_place()[0]);
+            Canvas.SetTop(Player,player_ship.get_place()[1]);
             //rotate.Angle = rotate.Angle + 2;
-            //double x = Canvas.GetLeft(Player) - 2;
-            //Canvas.SetLeft(Player, x);
         }
         DispatcherTimer timer = new DispatcherTimer();
 
@@ -42,7 +41,7 @@ namespace Pilot
             timer.Interval = TimeSpan.FromSeconds(1 / main_engine.get_engine_frequency());
             timer.Tick += new EventHandler(Check_key);
             //tu zrobić ten render group
-            Player.RenderTransform = transform_group;
+            Player.RenderTransform = rotate;
             Player.RenderTransformOrigin = new System.Windows.Point(0.5,0.5);
             timer.Start();
         }
@@ -64,9 +63,7 @@ namespace Pilot
                     key = Key_codes.Right;
                     break;
             }
-            main_engine.set_lander_controls(key, player_ship);
-           // TEST.Content = player_ship.get_angle().ToString() + ":" + player_ship.get_rocket_power() + ":" + player_ship.get_speed()[0] + ":" + player_ship.get_speed()[1] + ":" + player_ship.get_fuel();
-            
+            main_engine.set_lander_controls(key, player_ship);            
         }
 
         private void Main_window_KeyUp(object sender, KeyEventArgs e)
